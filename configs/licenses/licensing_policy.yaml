@@ -1,0 +1,39 @@
+version: "1.0.0"
+policy_name: "PCB_DATA_ENGINE_LICENSING_POLICY"
+
+statuses:
+  APPROVED:
+    allow_ingestion: true
+    allow_downstream_training: true
+    allow_redistribution: true
+    requires_attribution: true
+    description: "Permissive open-source or public-domain license cleared for all pipeline stages."
+  APPROVED_WITH_CONDITIONS:
+    allow_ingestion: true
+    allow_downstream_training: true
+    allow_redistribution: true
+    requires_attribution: true
+    description: "Approved provided attribution, share-alike, or non-commercial conditions are preserved in manifests."
+  RESEARCH_ONLY:
+    allow_ingestion: true
+    allow_downstream_training: true
+    allow_redistribution: false
+    requires_attribution: true
+    description: "Permitted for internal research/evaluation only; excluded from commercial/redistributable exports."
+  REVIEW_REQUIRED:
+    allow_ingestion: false
+    allow_downstream_training: false
+    allow_redistribution: false
+    requires_attribution: true
+    description: "License not yet verified; blocked from downstream reuse until reviewed."
+  REJECTED:
+    allow_ingestion: false
+    allow_downstream_training: false
+    allow_redistribution: false
+    requires_attribution: false
+    description: "Incompatible or restrictive license; permanently blocked."
+
+enforcement_rules:
+  block_unreviewed_downstream_reuse: true
+  preserve_attribution_in_all_exports: true
+  require_license_metadata_on_artifacts: true

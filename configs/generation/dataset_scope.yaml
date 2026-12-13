@@ -1,0 +1,71 @@
+version: "1.0.0"
+project: "AUTONOMOUS PCB DESIGN AI"
+target_complexity: "simple_to_medium_low_voltage_embedded"
+
+prioritized_domains:
+  - id: "microcontroller_circuits"
+    name: "Microcontroller circuits"
+    priority: 1
+  - id: "sensor_circuits"
+    name: "Sensor circuits"
+    priority: 2
+  - id: "voltage_regulators_power_management"
+    name: "Voltage regulators and power management"
+    priority: 3
+  - id: "op_amp_circuits"
+    name: "Op-amp circuits"
+    priority: 4
+  - id: "analog_filters"
+    name: "Analog filters"
+    priority: 5
+  - id: "communication_interfaces"
+    name: "Communication interfaces (I2C, SPI, UART, CAN)"
+    priority: 6
+  - id: "usb_connector_circuits"
+    name: "USB and connector circuits"
+    priority: 7
+  - id: "embedded_development_boards"
+    name: "Embedded development boards"
+    priority: 8
+  - id: "basic_digital_logic"
+    name: "Basic digital logic"
+    priority: 9
+  - id: "two_layer_pcb_layouts"
+    name: "Two-layer PCB layouts"
+    priority: 10
+
+excluded_domains:
+  - "advanced_rf_ghz"
+  - "high_speed_ddr_memory"
+  - "mains_powered_ac_high_voltage"
+  - "complex_industrial_power_boards"
+
+independent_datasets:
+  component_intelligence:
+    output_dir: "data/datasets/components"
+    schema_version: "1.0.0"
+    purpose: "Real electronic components, specifications and pin mappings"
+  schematic_and_circuit:
+    output_dir: "data/datasets/schematics"
+    schema_version: "1.0.0"
+    purpose: "Schematics, netlists, SKiDL and CircuitIR"
+  pcb_layout_and_routing:
+    output_dir: "data/datasets/pcb_layout"
+    schema_version: "1.0.0"
+    purpose: "Footprints, placement, tracks, vias and layers"
+  analog_and_spice:
+    output_dir: "data/datasets/analog"
+    schema_version: "1.0.0"
+    purpose: "Analog topologies and simulation-related information"
+  error_and_repair:
+    output_dir: "data/datasets/repair"
+    schema_version: "1.0.0"
+    purpose: "Faulty circuits, error reports and verified repairs"
+  natural_language_annotations:
+    output_dir: "data/datasets/annotations"
+    schema_version: "1.0.0"
+    purpose: "Human-readable circuit requirements and descriptions"
+  evaluation_collection:
+    output_dir: "data/datasets/evaluation"
+    schema_version: "1.0.0"
+    purpose: "Independent, verified projects and benchmark examples"

@@ -1,0 +1,14 @@
+version: "1.0.0"
+kicad_cli_path: "D:/pcb ds/tools/KiCad/10.0/bin/kicad-cli.exe"
+supported_extensions:
+  - ".kicad_sch"
+  - ".kicad_pcb"
+  - ".kicad_pro"
+  - ".kicad_sym"
+  - ".kicad_mod"
+  - ".net"
+  - ".csv"
+  - ".xml"
+  - ".kicad_dru"
+spatial_unit: "mm"
+preserve_original_coordinates: true

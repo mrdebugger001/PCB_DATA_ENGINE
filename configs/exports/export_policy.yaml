@@ -1,0 +1,19 @@
+version: "1.0.0"
+partition_ratios:
+  train: 0.80
+  validation: 0.10
+  test: 0.10
+group_by_family: true
+prevent_cross_partition_duplicates: true
+formats:
+  - "jsonl"
+  - "parquet"
+  - "artifacts"
+datasets:
+  - "components"
+  - "schematics"
+  - "pcb_layout"
+  - "analog"
+  - "repair"
+  - "annotations"
+  - "evaluation"

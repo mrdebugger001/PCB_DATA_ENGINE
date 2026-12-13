@@ -1,0 +1,281 @@
+version: 2.0.0
+policy_reference: configs/licenses/licensing_policy.yaml
+allowed_statuses:
+- APPROVED
+- APPROVED_WITH_CONDITIONS
+- REVIEW_REQUIRED
+- RESEARCH_ONLY
+- REJECTED
+sources:
+- source_id: abijah_netlist_sft
+  source_name: AbijahKaj/kicad-netlist-sft-dataset
+  source_url: https://huggingface.co/datasets/AbijahKaj/kicad-netlist-sft-dataset
+  source_type: huggingface_dataset
+  dataset_revision: c9afde03747f16c840e31193a6ef31e69c94c22a
+  reported_sample_count: 100179
+  actual_imported_count: 3965
+  license: Apache-2.0
+  upstream_license: Apache-2.0
+  commercial_usage_status: APPROVED
+  redistribution_status: APPROVED
+  modality:
+  - text
+  - skidl_python
+  - json_netlist
+  - tool_use_conversation
+  intended_task:
+  - skidl_generation
+  - structured_netlist_generation
+  - component_tool_use
+  source_family: group_a_schematic_and_circuit_generation
+  ingestion_status: APPROVED
+  last_imported: '2026-12-09T21:47:42.545960+00:00'
+  import_version: 2.0.0
+  raw_subdir: abijah_netlist_sft
+  notes: Primary SKiDL SFT + JSON netlist + 285 tool-augmented component lookup conversations
+    (~263.57 MiB parquet).
+- source_id: schgen
+  source_name: microsoft/SchGen_dataset
+  source_url: https://huggingface.co/datasets/microsoft/SchGen_dataset
+  source_type: huggingface_dataset
+  dataset_revision: 32d4cd7488e76ea7988c57912f9d87b78a6bbcbf
+  reported_sample_count: 8420
+  actual_imported_count: 8220
+  license: MIT
+  upstream_license: MIT
+  commercial_usage_status: APPROVED
+  redistribution_status: APPROVED
+  modality:
+  - text
+  - python_schematic_api
+  - kicad_sch
+  intended_task:
+  - kicad_schematic_api_generation
+  source_family: group_a_schematic_and_circuit_generation
+  ingestion_status: APPROVED
+  last_imported: '2026-12-09T21:47:42.597292+00:00'
+  import_version: 2.0.0
+  raw_subdir: schgen
+  notes: Natural language to Python KiCad schematic-generation API (modules.kicad_sch_interface);
+    kept separate from SKiDL.
+- source_id: open_schematics_external
+  source_name: bshada/open-schematics
+  source_url: https://huggingface.co/datasets/bshada/open-schematics
+  source_type: huggingface_dataset
+  dataset_revision: 5c74c3648d22e73426bbeb4691397d9cc8053e34
+  reported_sample_count: 87900
+  actual_imported_count: 104
+  license: CC-BY-4.0 (dataset card) / Mixed Open Hardware (per-project)
+  upstream_license: CC-BY-4.0
+  commercial_usage_status: APPROVED_WITH_CONDITIONS
+  redistribution_status: APPROVED_WITH_CONDITIONS
+  modality:
+  - kicad_sch
+  - kicad_pcb
+  - schematic_metadata
+  - image
+  intended_task:
+  - original_kicad_project_corpus
+  - circuit_topology_extraction
+  source_family: group_a_schematic_and_circuit_generation
+  ingestion_status: APPROVED_WITH_CONDITIONS
+  last_imported: '2026-12-09T21:47:42.651328+00:00'
+  import_version: 2.0.0
+  raw_subdir: open_schematics
+  notes: Full dataset is ~317 GB; selective shard/streaming subset of 5,000-10,000
+    candidates deduplicated against Abijah.
+- source_id: pcb_schemagen_v2
+  source_name: PCBSchemaGen_v2
+  source_url: https://github.com/HZou9/PCBSchemaGen_v2
+  source_type: github_repository
+  dataset_revision: a4bf0b6925479c9ebe3b6e334315e7fc5dc38809
+  reported_sample_count: 227
+  actual_imported_count: 227
+  license: MIT (benchmark data via LICENSE-DATA) / PolyForm-Noncommercial-1.0.0 (framework
+    code via LICENSE)
+  upstream_license: PolyForm-Noncommercial-1.0.0 + MIT
+  commercial_usage_status: NONCOMMERCIAL_CODE_MIT_DATA
+  redistribution_status: APPROVED_WITH_CONDITIONS
+  modality:
+  - benchmark_specification
+  - knowledge_graph
+  - verification_rules
+  intended_task:
+  - independent_benchmark_evaluation
+  - deterministic_verifier_integration
+  source_family: group_b_circuit_knowledge_and_verification
+  ingestion_status: APPROVED_WITH_CONDITIONS
+  last_imported: '2026-12-09T21:47:42.697645+00:00'
+  import_version: 2.0.0
+  raw_subdir: pcb_schemagen
+  notes: 62 PCBBench + 165 Open-Schematics-Eval tasks, KG, and L1/L1b/L2/L3/L4 verifier;
+    strictly isolated from SFT training.
+- source_id: si7li_analog
+  source_name: Si7li/ltspice-spice-circuits
+  source_url: https://huggingface.co/datasets/Si7li/ltspice-spice-circuits
+  source_type: huggingface_dataset
+  dataset_revision: 2edbaf3972a0507f2331875d29a613d475a0d487
+  reported_sample_count: 2500
+  actual_imported_count: 55787
+  license: MIT
+  upstream_license: MIT
+  commercial_usage_status: APPROVED
+  redistribution_status: APPROVED
+  modality:
+  - ltspice_asc
+  - spice_netlist
+  intended_task:
+  - analog_circuit_generation_and_simulation
+  source_family: group_c_analog_circuits
+  ingestion_status: APPROVED
+  last_imported: '2026-12-09T21:47:42.745407+00:00'
+  import_version: 2.0.0
+  raw_subdir: si7li
+  notes: LTspice .asc and SPICE netlists with published train/test partitions (~72.6
+    MB).
+- source_id: masala_chai_status
+  source_name: Masala-CHAI
+  source_url: https://github.com/jitendra-bhandari/Masala-CHAI
+  source_type: github_repository
+  dataset_revision: 7478979675be02c61f22a137ecde64b0eadc0232
+  reported_sample_count: 7500
+  actual_imported_count: 3
+  license: MIT (repository code) / Textbook-derived images excluded from redistribution
+  upstream_license: MIT
+  commercial_usage_status: RESTRICTED_TEXTBOOK_IMAGES
+  redistribution_status: BLOCKED_TEXTBOOK_IMAGES
+  modality:
+  - methodology_reference
+  - spice_verification_workflow
+  intended_task:
+  - analog_verification_methodology
+  - availability_inspection
+  source_family: group_c_analog_circuits
+  ingestion_status: RESEARCH_ONLY
+  last_imported: '2026-12-09T20:12:48.296148+00:00'
+  import_version: 2.0.0
+  raw_subdir: masala_chai
+  notes: 7,500-schematic corpus marked 'available soon' in README; Dataset/data_1..5
+    textbook images blocked from redistribution.
+- source_id: pcbench_routing
+  source_name: PCBench
+  source_url: https://github.com/PCBench/PCBench
+  source_type: github_repository
+  dataset_revision: dec3be75cbdef74787625f9043c7391cd473bb64
+  reported_sample_count: 164
+  actual_imported_count: 300
+  license: MIT (repository) / Mixed Open-Source Per-Board Upstream Licenses
+  upstream_license: MIT
+  commercial_usage_status: APPROVED_WITH_CONDITIONS
+  redistribution_status: APPROVED_WITH_CONDITIONS
+  modality:
+  - kicad_pcb
+  - pcb_rdl_json
+  - routing_metadata
+  intended_task:
+  - pcb_layout_and_routing
+  - physical_layout_evaluation
+  source_family: group_d_pcb_routing
+  ingestion_status: APPROVED_WITH_CONDITIONS
+  last_imported: '2026-12-09T21:47:42.792743+00:00'
+  import_version: 2.0.0
+  raw_subdir: pcbench
+  notes: Real KiCad PCB boards + PCB-RDL final.json + per-board metadata.json preserving
+    original author/repo attribution.
+- source_id: pcbworld_external
+  source_name: PCBWorld
+  source_url: https://github.com/LGAI-Research/PCBWorld
+  source_type: github_repository
+  dataset_revision: 57738250415db0d409f44aca36dd43af25432971
+  reported_sample_count: 200
+  actual_imported_count: 45
+  license: BSD-3-Clause (environment/benchmarks/synthetic generators) / GPLv3 (engine
+    submodule excluded)
+  upstream_license: BSD-3-Clause + GPLv3
+  commercial_usage_status: APPROVED_WITH_CONDITIONS
+  redistribution_status: APPROVED_WITH_CONDITIONS
+  modality:
+  - kicad_pcb
+  - routing_benchmark_spec
+  - synthetic_board_config
+  intended_task:
+  - pcb_routing_benchmark
+  - synthetic_routing_generation
+  source_family: group_d_pcb_routing
+  ingestion_status: APPROVED_WITH_CONDITIONS
+  last_imported: '2026-12-09T21:47:42.846794+00:00'
+  import_version: 2.0.0
+  raw_subdir: pcbworld
+  notes: Includes BSD-3-Clause routing benchmark specs and synthetic board metadata;
+    excludes GPLv3 engine submodule and checkpoints.
+- source_id: pcb_bench_qa
+  source_name: PCB-Bench
+  source_url: https://github.com/digailab/PCB-Bench
+  source_type: github_repository
+  dataset_revision: 7a4e48505c3f80b107dd798ee9ff71898886f4a9
+  reported_sample_count: 4374
+  actual_imported_count: 0
+  license: UNSPECIFIED (README claims open licensing; no LICENSE file in repo; Task3
+    uses OSHWHub URLs)
+  upstream_license: UNSPECIFIED
+  commercial_usage_status: REVIEW_REQUIRED
+  redistribution_status: REVIEW_REQUIRED
+  modality:
+  - text_qa
+  - multimodal_image_qa
+  - oshwhub_board_understanding
+  intended_task:
+  - pcb_reasoning_benchmark_evaluation
+  source_family: group_d_pcb_routing
+  ingestion_status: REVIEW_REQUIRED
+  last_imported: null
+  import_version: 2.0.0
+  raw_subdir: pcb_bench
+  notes: No LICENSE file found in digailab/PCB-Bench repo; gated by LicenseGate until
+    license and OSHWHub terms are resolved.
+- source_id: tscircuit_z01
+  source_name: tscircuit/zero-obstacle-high-density-z01
+  source_url: https://huggingface.co/datasets/tscircuit/zero-obstacle-high-density-z01
+  source_type: huggingface_dataset
+  dataset_revision: e8e6aee6f977a84d34fe076ea24db4d6e1c6d765
+  reported_sample_count: 1000000
+  actual_imported_count: 50
+  license: MIT
+  upstream_license: MIT
+  commercial_usage_status: APPROVED
+  redistribution_status: APPROVED
+  modality:
+  - image_to_image
+  - text_instruction
+  intended_task:
+  - pcb_routing_vision
+  source_family: group_d_pcb_routing
+  ingestion_status: APPROVED_WITH_CONDITIONS
+  last_imported: '2026-12-09T21:47:42.895446+00:00'
+  import_version: 2.0.0
+  raw_subdir: tscircuit
+  notes: 1M samples (~13.7 GB); bulk download deferred. Only small stratified streaming
+    sample with train/test isolation permitted.
+- source_id: circuitlm_reference
+  source_name: CircuitLM
+  source_url: https://github.com/Khandakar227/circuitlm
+  source_type: github_repository
+  dataset_revision: a5648880dc8e613a2a8741fa6f7f8d6af0274a48
+  reported_sample_count: 0
+  actual_imported_count: 39
+  license: MIT
+  upstream_license: MIT
+  commercial_usage_status: APPROVED
+  redistribution_status: APPROVED
+  modality:
+  - reference_architecture
+  - circuitjson_schema
+  intended_task:
+  - architecture_and_component_matching_reference
+  source_family: group_e_architecture_reference
+  ingestion_status: RESEARCH_ONLY
+  last_imported: '2026-12-09T20:13:19.814103+00:00'
+  import_version: 2.0.0
+  raw_subdir: circuitlm
+  notes: Reference CircuitJSON & component-matching framework only; not a training
+    dataset.

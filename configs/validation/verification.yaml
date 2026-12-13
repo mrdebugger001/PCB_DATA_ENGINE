@@ -1,0 +1,17 @@
+version: "1.0.0"
+kicad_cli_path: "D:/pcb ds/tools/KiCad/10.0/bin/kicad-cli.exe"
+ngspice_path: "ngspice"
+require_all_applicable_checks: true
+block_unverified_from_verified_corpus: true
+statuses:
+  - "FILE_VALID"
+  - "PARSER_VALID"
+  - "COMPONENTS_VERIFIED"
+  - "CONNECTIVITY_VERIFIED"
+  - "ERC_PASS"
+  - "DRC_PASS"
+  - "SIMULATION_PASS"
+  - "ROUTING_COMPLETE"
+  - "MANUFACTURING_EXPORT_VALID"
+  - "NEEDS_REVIEW"
+  - "REJECTED"
